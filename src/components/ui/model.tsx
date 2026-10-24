@@ -35,12 +35,12 @@ export function Model({ isOpen, onClose, children }: ModelProps) {
 							leaveFrom="opacity-100 translate-y-0 sm:scale-100"
 							leaveTo="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
 						>
-							<DialogPanel className=" bg-card  relative transform overflow-hidden rounded-lg shadow-xl transition-all pb-4 px-4 w-full sm:my-8 sm:w-[32rem] sm:p-6">
+							<DialogPanel className=" bg-card  relative transform overflow-hidden rounded-lg shadow-xl transition-all pb-4 px-4 w-full sm:my-8 sm:w-lg sm:p-6">
 								<div className="absolute right-0 top-0 hidden pr-4 pt-4 sm:block z-10">
 									<button
 										type="button"
 										onClick={onClose}
-										className="hover:bg-red-500 p-1 rounded-full focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2"
+										className="hover:bg-red-500 p-1 rounded-full focus:outline-hidden focus:ring-2 focus:ring-sky-500 focus:ring-offset-2"
 									>
 										<span className="sr-only"> Close</span>
 										<IoClose className="h-6 w-6" size={24} />

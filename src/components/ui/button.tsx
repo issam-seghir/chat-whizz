@@ -10,7 +10,7 @@ import { cn } from "@/utils";
 
 export const button = tv({
 	base: [
-		"inline-flex select-none items-center transition-colors justify-center text-start font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-brand",
+		"inline-flex select-none items-center transition-colors justify-center text-start font-medium focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand",
 		"disabled:opacity-50 disabled:cursor-not-allowed",
 	],
 	variants: {

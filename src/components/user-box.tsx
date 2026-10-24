@@ -35,7 +35,7 @@ export function UserBox({ data }: UserBoxProps) {
 		>
 			<Avatar user={data} />
 			<div className="min-w-0 flex-1">
-				<div className="focus:outline-none">
+				<div className="focus:outline-hidden">
 					<div className="flex justify-between items-center mb-1">
 						<p className="text-md font-bold">{data.name}</p>
 					</div>

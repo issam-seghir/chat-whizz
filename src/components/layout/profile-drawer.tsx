@@ -76,7 +76,7 @@ export function ProfileDrawer({ data, isOpen, onClose }: ProfileDrawerProps) {
 												<div className="flex items-start justify-end">
 													<div className="ml-3 flex h-7 items-center">
 														<button
-															className="hover:bg-red-500 p-1 rounded-full focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2"
+															className="hover:bg-red-500 p-1 rounded-full focus:outline-hidden focus:ring-2 focus:ring-sky-500 focus:ring-offset-2"
 															onClick={onClose}
 															type="button"
 														>
@@ -115,7 +115,7 @@ export function ProfileDrawer({ data, isOpen, onClose }: ProfileDrawerProps) {
 													<dl className="space-y-8 px-4 sm:space-y-6 sm:px-6">
 														{data.isGroup && (
 															<div>
-																<dt className="text-sm font-medium  sm:w-40 sm:flex-shrink-0">
+																<dt className="text-sm font-medium  sm:w-40 sm:shrink-0">
 																	Emails
 																</dt>
 																<dd className="mt-1 text-sm text-muted-foreground sm:col-span-2">
@@ -125,7 +125,7 @@ export function ProfileDrawer({ data, isOpen, onClose }: ProfileDrawerProps) {
 														)}
 														{!data.isGroup && (
 															<div>
-																<dt className="text-sm font-medium  sm:w-40 sm:flex-shrink-0">
+																<dt className="text-sm font-medium  sm:w-40 sm:shrink-0">
 																	Email
 																</dt>
 																<dd className="mt-1 text-sm text-muted-foreground sm:col-span-2">
@@ -137,7 +137,7 @@ export function ProfileDrawer({ data, isOpen, onClose }: ProfileDrawerProps) {
 															<>
 																<hr />
 																<div>
-																	<dt className="text-sm font-medium  sm:w-40 sm:flex-shrink-0">
+																	<dt className="text-sm font-medium  sm:w-40 sm:shrink-0">
 																		Joined
 																	</dt>
 																	<dd className="mt-1 text-sm  text-muted-foreground sm:col-span-2 ">

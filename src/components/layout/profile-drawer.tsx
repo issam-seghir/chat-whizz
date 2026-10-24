@@ -56,7 +56,7 @@ export function ProfileDrawer({ data, isOpen, onClose }: ProfileDrawerProps) {
 					leaveFrom="opacity-100"
 					leaveTo="opacity-0"
 				>
-					<div className="fixed inset-0 bg-black bg-opacity-40" />
+					<div className="fixed inset-0 bg-black/40" />
 					<div className="fixed inset-0 overflow-hidden">
 						<div className="absolute inset-0 overflow-hidden">
 							<div

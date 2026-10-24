@@ -1,35 +1,147 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
-@config '../../tailwind.config.ts';
+@plugin "tailwindcss-radix";
+@plugin "tailwindcss-animate";
+@plugin "@tailwindcss/typography";
+@plugin "@tailwindcss/forms" {
+	strategy: "class";
+}
+
+/* next-themes uses attribute="class": dark styles apply under <html class="dark">. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 /*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+ * Theme tokens migrated from tailwind.config.ts.
+ * `inline` is required: the semantic colors read runtime variables (--card,
+ * --border, ...) that .dark redefines, so utilities must reference them
+ * directly instead of through a :root-level --color-* variable.
+ */
+@theme inline {
+	--color-border: hsl(var(--border));
+	--color-input: hsl(var(--border));
+	--color-ring: hsl(var(--brand));
+	--color-background: hsl(var(--background));
+	--color-foreground: hsl(var(--foreground));
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
-  }
+	--color-primary: hsl(var(--primary));
+	--color-primary-foreground: hsl(var(--primary-foreground));
+	--color-secondary: hsl(var(--secondary));
+	--color-secondary-foreground: hsl(var(--secondary-foreground));
+	--color-destructive: hsl(var(--destructive));
+	--color-destructive-foreground: hsl(var(--destructive-foreground));
+	--color-muted: hsl(var(--muted));
+	--color-muted-foreground: hsl(var(--muted-foreground));
+	--color-popover: hsl(var(--popover));
+	--color-popover-foreground: hsl(var(--popover-foreground));
+	--color-card: hsl(var(--card));
+	--color-card-foreground: hsl(var(--card-foreground));
+
+	--color-brand: hsl(var(--brand));
+	--color-accent: hsl(var(--accent));
+	--color-accent-foreground: hsl(var(--foreground));
 }
 
-@utility text-balance {
-  text-wrap: balance;
+@theme {
+	--color-dark-50: #d0dcfb;
+	--color-dark-100: #aac0fe;
+	--color-dark-200: #a3b9f8;
+	--color-dark-300: #728fea;
+	--color-dark-400: #3652ba;
+	--color-dark-500: #1b3bbb;
+	--color-dark-600: #24388a;
+	--color-dark-700: #1b254b;
+	--color-dark-800: #111c44;
+	--color-dark-900: #0b1437;
+	--color-dark-950: #080f2c;
+
+	--color-brand-100: #e4ddff;
+	--color-brand-200: #b0acff;
+	--color-brand-300: #8e72ff;
+	--color-brand-400: #7551ff;
+	--color-brand-500: #422afb;
+	--color-brand-600: #3311db;
+	--color-brand-700: #02044a;
+	--color-brand-800: #190793;
+	--color-brand-900: #11047a;
+
+	/* accent-50 was colors.gray[50] in v3 (hex kept so it renders identically). */
+	--color-accent-50: #f9fafb;
+	--color-accent-100: #e0e5f2;
+	--color-accent-200: #e1e9f8;
+	--color-accent-300: #f4f7fe;
+	--color-accent-400: #e9edf7;
+	--color-accent-500: #b8c2de;
+	--color-accent-600: #a3aed0;
+	--color-accent-700: #707eae;
+	--color-accent-800: #5d6991;
+	--color-accent-900: #1b2559;
+
+	/* light-* was ...colors.slate in v3; v3 hex values kept (v4's slate is oklch and slightly different). */
+	--color-light-50: #f8fafc;
+	--color-light-100: #f1f5f9;
+	--color-light-200: #e2e8f0;
+	--color-light-300: #cbd5e1;
+	--color-light-400: #94a3b8;
+	--color-light-500: #64748b;
+	--color-light-600: #475569;
+	--color-light-700: #334155;
+	--color-light-800: #1e293b;
+	--color-light-900: #0f172a;
+	--color-light-950: #020617;
+
+	--animate-dialog-in: dialog-in 200ms ease-out;
+	--animate-dialog-out: dialog-out 200ms ease-out;
+
+	@keyframes dialog-in {
+		from {
+			transform: translate(-50%, -50%) scale(0.9);
+			opacity: 0;
+		}
+	}
+
+	@keyframes dialog-out {
+		to {
+			transform: translate(-50%, -50%) scale(0.9);
+			opacity: 0;
+		}
+	}
 }
 
-@layer utilities {
-  html,
-  body,
-  :root {
-    height: 100%;
-  }
+/*
+ * Custom typography modifier (was theme.extend.typography.message), used as
+ * `prose prose-message`.
+ */
+@utility prose-message {
+	--tw-prose-body: hsl(var(--foreground));
+	--tw-prose-headings: hsl(var(--foreground));
+	--tw-prose-lead: hsl(var(--foreground));
+	--tw-prose-links: #c084fc;
+	--tw-prose-bold: hsl(var(--foreground));
+	--tw-prose-counters: hsl(var(--muted-foreground));
+	--tw-prose-bullets: hsl(var(--foreground));
+	--tw-prose-hr: hsl(var(--foreground));
+	--tw-prose-quotes: hsl(var(--foreground));
+	--tw-prose-quote-borders: hsl(var(--border));
+	--tw-prose-captions: hsl(var(--foreground));
+	--tw-prose-code: hsl(var(--foreground));
+	--tw-prose-pre-code: hsl(var(--foreground));
+	--tw-prose-pre-bg: hsl(var(--secondary));
+	--tw-prose-th-borders: hsl(var(--border));
+	--tw-prose-td-borders: hsl(var(--border));
+
+	& :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+		color: var(--color-brand-500);
+		font-weight: 400;
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+
+	& :where(.dark a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+		color: var(--color-brand-200);
+	}
 }
 
 @layer base {
@@ -88,9 +200,41 @@
 		--brand: 252 100% 66%;
 		--border: 228 47% 10%;
 	}
+}
 
-	* {
-		@apply border-border;
+/*
+ * v3 -> v4 preflight compatibility, so the app looks as it did on v3:
+ * - border color: v4 defaults to currentColor; the app always used the
+ *   --border token (was `* { @apply border-border }`), now also covering
+ *   pseudo-elements.
+ * - placeholder: v4 uses 50% currentColor; v3 used gray-400.
+ * - buttons: v4 uses cursor: default; v3 used pointer.
+ */
+@layer base {
+	*,
+	::after,
+	::before,
+	::backdrop,
+	::file-selector-button {
+		/* Not var(--color-border): that is resolved once on :root and would keep
+		   the light value inside .dark. */
+		border-color: hsl(var(--border));
+	}
+
+	input::placeholder,
+	textarea::placeholder {
+		color: #9ca3af;
+	}
+
+	button:not(:disabled),
+	[role="button"]:not(:disabled) {
+		cursor: pointer;
+	}
+
+	html,
+	body,
+	:root {
+		height: 100%;
 	}
 
 	body {

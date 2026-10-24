@@ -10,18 +10,6 @@
 		"type-check": "tsc --noEmit",
 		"postinstall": "prisma generate"
 	},
-	"pnpm": {
-		"onlyBuiltDependencies": [
-			"@prisma/client",
-			"@prisma/engines",
-			"bcrypt",
-			"prisma",
-			"unrs-resolver"
-		],
-		"overrides": {
-			"deepmerge-ts": "^8.0.1"
-		}
-	},
 	"dependencies": {
 		"@headlessui/react": "^2.2.10",
 		"@next-auth/prisma-adapter": "^1.0.7",

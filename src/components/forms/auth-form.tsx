@@ -113,8 +113,8 @@ const AuthForm = () => {
 		}
 	};
 	return (
-		<div className="mt-8 sm:max-auto sm:w-full sm:max-w-md bg-card/50 border-[1px] rounded-xl shadow-lg">
-			<div className="px-4 py-8  shadow sm:rounded-lg sm:px-10">
+		<div className="mt-8 sm:max-auto sm:w-full sm:max-w-md bg-card/50 border rounded-xl shadow-lg">
+			<div className="px-4 py-8  shadow-sm sm:rounded-lg sm:px-10">
 				<form className="space-y-6" onSubmit={handleSubmit(onsSubmit)}>
 					{variant === "register" && (
 						<Input id="name" label="name" type="text" register={register} errors={errors} />
@@ -128,9 +128,9 @@ const AuthForm = () => {
 				</form>
 				<div className="mt-6">
 					<div className="relative flex items-center">
-						<div className="flex-grow border-t border-gray-300"></div>
+						<div className="grow border-t border-gray-300"></div>
 						<span className="px-2  dark:text-dark-100">Or continue with</span>
-						<div className="flex-grow border-t border-gray-300"></div>
+						<div className="grow border-t border-gray-300"></div>
 					</div>
 				</div>
 
@@ -157,7 +157,7 @@ const AuthForm = () => {
 					<button
 						type="button"
 						onClick={toggleVariant}
-						className="text-dark-300 hover:underline focus:outline-none"
+						className="text-dark-300 hover:underline focus:outline-hidden"
 					>
 						{variant === "login" ? "Register" : "Login"}
 					</button>

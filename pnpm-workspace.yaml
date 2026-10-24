@@ -10,3 +10,5 @@ overrides:
   # GHSA-ggr8-5vv4-36mx (high: stack exhaustion on recursive objects, < 8.0.0).
   # Drop this once Prisma no longer depends on deepmerge-ts < 8.
   deepmerge-ts: ^8.0.1
+  # @tailwindcss/typography@0.5.20 (latest) pins postcss-selector-parser 6.0.10 (advisory: <7.1.6).
+  '@tailwindcss/typography>postcss-selector-parser': ^7.1.6

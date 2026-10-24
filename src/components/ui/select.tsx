@@ -15,7 +15,7 @@ const Select: React.FC<SelectProps> = ({ label, value, onChange, options, disabl
     const isDarkMode = themeData.theme === "dark";
 
 	return (
-		<div className="z-[100]">
+		<div className="z-100">
 			<label className="block text-sm font-medium leading-6">{label}</label>
 			<div className="mt-2">
 				<ReactSelect

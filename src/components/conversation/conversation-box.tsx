@@ -57,7 +57,7 @@ export function ConversationBox({ data, selected }: ConversationBoxProps) {
 		>
 			{data.isGroup ? <GroupAvatar users={data.users} /> : <Avatar user={otherUser} />}
 			<div className="min-w-0 flex-1">
-				<div className="focus:outline-none">
+				<div className="focus:outline-hidden">
 					<div className="flex justify-between items-center mb-1">
 						<p className="text-md font-medium">{data.name || otherUser?.name}</p>
 						{lastMessage?.createdAt && (

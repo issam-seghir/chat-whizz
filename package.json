@@ -34,15 +34,16 @@
 		"react-icons": "^5.5.0",
 		"react-select": "^5.10.2",
 		"react-spinners": "^0.17.1",
-		"tailwind-merge": "^3.5.0",
-		"tailwind-variants": "^3.2.2",
+		"tailwind-merge": "^3.7.0",
+		"tailwind-variants": "^3.3.1",
 		"tailwindcss-animate": "^1.0.7",
 		"tailwindcss-radix": "^4.0.2",
 		"zustand": "^5.0.16"
 	},
 	"devDependencies": {
 		"@tailwindcss/forms": "^0.5.11",
-		"@tailwindcss/typography": "^0.5.19",
+		"@tailwindcss/postcss": "^4.3.3",
+		"@tailwindcss/typography": "^0.5.20",
 		"@types/bcrypt": "^6.0.0",
 		"@types/lodash": "^4.17.27",
 		"@types/node": "^24.19.2",
@@ -50,9 +51,9 @@
 		"@types/react-dom": "^19.3.0",
 		"eslint": "^10.13.0",
 		"eslint-config-next": "^16.4.2",
-		"postcss": "^8.5.10",
+		"postcss": "^8.5.31",
 		"prisma": "^6.19.3",
-		"tailwindcss": "^3.4.19",
+		"tailwindcss": "^4.3.3",
 		"ts-node": "^10.9.2",
 		"typescript": "~6.0.3"
 	}

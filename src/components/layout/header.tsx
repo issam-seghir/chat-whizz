@@ -29,7 +29,7 @@ export function Header({ conversation }: HeaderProps) {
 	return (
 		<>
 			<ProfileDrawer data={conversation} isOpen={drawerOpen} onClose={() => setDrawerOpen(false)} />
-			<div className="bg-card w-full flex border-b-[1px] sm:px-4 py-3 px-4 lg:px-6 justify-between items-center shadow-sm ">
+			<div className="bg-card w-full flex border-b sm:px-4 py-3 px-4 lg:px-6 justify-between items-center shadow-xs ">
 				<div className="flex gap-3 items-center">
 					<Link
 						className="lg:hidden block text-primary hover:opacity-75 transition cursor-pointer"

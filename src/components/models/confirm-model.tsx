@@ -34,7 +34,7 @@ export function ConfirmModel({ isOpen, onClose  }: ConfirmModelProps) {
 	return (
 		<Model isOpen={isOpen} onClose={onClose}>
 			<div className="sm:flex sm:items-start">
-				<div className="mx-auto flex h-12 w-12 flex-shrink-0 rounded-full items-center justify-center bg-red-100 sm:mx-0 sm:h-10 sm:w-10 =">
+				<div className="mx-auto flex h-12 w-12 shrink-0 rounded-full items-center justify-center bg-red-100 sm:mx-0 sm:h-10 sm:w-10 =">
 					<FiAlertTriangle className="h-6 w-6 text-red-600" />
 				</div>
 				<div className="text-center mt-3 sm:ml-4 sm:mt-0 sm:text-left">

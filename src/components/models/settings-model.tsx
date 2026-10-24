@@ -97,7 +97,6 @@ export function SettingsModel({ isOpen, onClose, currentUser }: SettingsModelPro
 									onSuccess={handleUpload}
 									uploadPreset="fyjlpc4m"
 									className={button({ color: "secondary" })}
-									disabled={isLoading}
 								>
 									Change
 								</CldUploadButton>

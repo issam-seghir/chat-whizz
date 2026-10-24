@@ -6,4 +6,7 @@ allowBuilds:
   unrs-resolver: true
 
 overrides:
+  # @prisma/config 6.19.3 pins deepmerge-ts 7.1.5, which is affected by
+  # GHSA-ggr8-5vv4-36mx (high: stack exhaustion on recursive objects, < 8.0.0).
+  # Drop this once Prisma no longer depends on deepmerge-ts < 8.
   deepmerge-ts: ^8.0.1

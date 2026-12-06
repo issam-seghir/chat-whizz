@@ -156,3 +156,41 @@ Prisma's `latest` dist-tag is a release candidate (8.0.0-rc.27); the newest stab
 - **@types/node 24.x** (not 26): types track the Node 24 runtime.
 - **zod 3.25.76 under next-cloudinary** (GHSA-mrhx-c7xc-m3w5, high, last open advisory): @cloudinary-util/url-loader requires zod ^3.22.4 and no patched 3.x exists; the way out is next-cloudinary 7 (still 7.0.0-beta.17). Not overridden to zod 4 because v4 changes the API that package uses. Low exposure: it validates the app's own image/upload options, not user input.
 - **Unmet-peer warnings (accepted):** eslint-plugin-import 2.32.0, eslint-plugin-jsx-a11y 6.10.2, eslint-plugin-react 7.37.5 declare eslint ≤ 9; eslint-config-next 16.4's rule-context shim makes them run on ESLint 10 (same 113 rules / 83 enabled, same 27 warnings).
+
+---
+
+# Follow-up — 2026-12-06
+
+In-range refresh (`pnpm update`) first: next 16.4.2 → 16.5.0, eslint 10.13 → 10.16,
+lucide-react 1.61 → 1.88, axios 1.20 → 1.22, react-hook-form 7.90 → 7.92,
+tailwind 4.3.3 → 4.3.5, zustand 5.0.16 → 5.1.0. `pnpm audit` showed 2 high (zod, effect).
+Baseline verify: PASS (tsc 0, lint 0 errors / 27 warnings, build PASS).
+
+### [ui] next-cloudinary 6.19.3 → 7.1.1 — PASS
+- Clears GHSA-mrhx-c7xc-m3w5 (zod, high) — v7 ships `@cloudinary-util/url-loader` 6.3.2, which has no zod dependency at all.
+- Requirement check: Next 16 ✓, React 19.3.1 ✓, Node 24 ✓. Breaking changes that matter here: `onUpload` removed (we already used `onSuccess`), package `exports` map (we import only from `next-cloudinary`), CldVideoPlayer v4 (not used). No source changes needed.
+- Browser smoke: settings modal → Change opens the Cloudinary upload widget (v2.79.0), 0 console errors.
+- verify: PASS (tsc 0, lint 0 errors / 27 warnings, build PASS).
+
+### [data] effect 3.21.0 → 3.22.6 (override) — PASS
+- Clears GHSA-7589-6fvf-x4pw (high: ReDoS in `Schema.TemplateLiteral`, patched ≥ 3.22.1).
+- `@prisma/config@6.19.3` pins `effect: 3.21.0` exactly, so a pnpm-workspace override is the only route. Same minor series; prisma config only uses `Schema` / `Either` / `identity`.
+- `prisma validate` (dummy DATABASE_DIRECT_URL, as before) passes: "The schema at prisma/schema.prisma is valid".
+
+### [ui] tailwind-variants 3.3.1 → 4.1.0 (major) — PASS
+- v4 breaking changes reviewed: peers `tailwind-merge`/`tailwindcss` dropped, empty class lists return `""` instead of `undefined`, unknown variant/slot keys are type errors, bundled twMerge tables.
+- Our three tv() definitions (button, input/fieldset, spinner) only use supported keys; `VariantProps` still exported. No source changes needed.
+- Visual check in browser: dark + light screenshots match the 2026-10-24 baseline (buttons, ring/shadow, radix select, modal).
+
+### [verify] browser E2E — PASS (17/17)
+- Playwright 1.65 (headless Chromium) against `next start` on :3000; server stopped after the run.
+- Covered: login render + dark default, resolved theme colors, register variant + empty submit (API 400, no navigation), prefilled defaults, credentials login, sidebar/conversation list, settings modal, radix theme select, light switch (html class), modal close, conversations list, conversation header/messages/composer, profile drawer, dark conversation view, mobile conversations + bottom nav, mobile logged-out login.
+- No page errors. The only 4xx is the intentional empty `/api/register`; the aborted requests are in-flight navigations (pusher auth, seen, next/image), not failures.
+
+### Result
+- `pnpm audit`: **2 high → 0**. `pnpm outdated` now only lists deliberate holds.
+
+### Held back (unchanged from 2026-10-24)
+- **prisma / @prisma/client 6.19.3** — MongoDB is not supported in 7.x; `latest` is an 8.0.0 RC.
+- **typescript ~6.0.3** — typescript-eslint still peers `typescript <6.1.0`.
+- **@types/node 24.x** — types track the Node 24 runtime.

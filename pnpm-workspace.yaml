@@ -12,3 +12,8 @@ overrides:
   deepmerge-ts: ^8.0.1
   # @tailwindcss/typography@0.5.20 (latest) pins postcss-selector-parser 6.0.10 (advisory: <7.1.6).
   '@tailwindcss/typography>postcss-selector-parser': ^7.1.6
+  # @prisma/config 6.19.3 pins effect 3.21.0, which is affected by
+  # GHSA-7589-6fvf-x4pw (high: ReDoS in Schema.TemplateLiteral, <= 3.22.0).
+  # Same minor series; prisma config only uses Schema/Either/identity.
+  # Drop this once Prisma no longer pins effect <= 3.22.0.
+  effect: ^3.22.6
